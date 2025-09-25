@@ -1,26 +1,1073 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.3.2 (Python 3.12.3 on linux)" generated="2025-09-23T09:57:04.495099" rpa="false" schemaversion="5">
-<suite id="s1" name="Test" source="/home/citco/Documents/training/Tests/test.robot">
-<test id="s1-t1" name="TEST-000001" line="10">
-<kw name="Log To Console" owner="BuiltIn">
-<arg>Hello World</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2025-09-23T09:57:04.549431" elapsed="0.002647"/>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on darwin)" generated="2025-09-25T13:29:16.937609" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="/Users/neru/act_robot/training/Tests/test.robot">
+<kw name="Launch Browser" owner="App" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-09-25T13:29:17.018281" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x106b80c20&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.018102" elapsed="0.001312"/>
 </kw>
-<kw name="Log To Console" owner="BuiltIn">
-<arg>/home/citco/Documents/training/Tests</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2025-09-23T09:57:04.553785" elapsed="0.003046"/>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-popup-blocking</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.019611" elapsed="0.000186"/>
 </kw>
-<kw name="Log To Console" owner="BuiltIn">
-<arg>/home/citco/Documents/training/Tests</arg>
-<doc>Logs the given message to the console.</doc>
-<status status="PASS" start="2025-09-23T09:57:04.558783" elapsed="0.001042"/>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-notifications</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.020122" elapsed="0.000234"/>
 </kw>
-<doc>This is a sample test case.</doc>
-<status status="PASS" start="2025-09-23T09:57:04.545886" elapsed="0.015611"/>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-save-password-bubble</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.020450" elapsed="0.000097"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--start-maximized</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.020617" elapsed="0.000087"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--disable-password-manager-reauthentication</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.020775" elapsed="0.000083"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-25T13:29:17.021143" level="INFO">${prefs} = {'credentials_enable_service': 'False', 'profile.password_manager_enabled': 'False', 'profile.default_content_setting_values.notifications': '2'}</msg>
+<var>${prefs}</var>
+<arg>credentials_enable_service=False</arg>
+<arg>profile.password_manager_enabled=False</arg>
+<arg>profile.default_content_setting_values.notifications=2</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.020937" elapsed="0.000269"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_experimental_option</arg>
+<arg>prefs</arg>
+<arg>${prefs}</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.021273" elapsed="0.000093"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:17.021589" level="INFO">Opening browser 'chrome' to base url 'https://marmelab.com/react-admin-demo/'.</msg>
+<arg>${url}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-25T13:29:17.021442" elapsed="2.497045"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${login_txt_username}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:19.519319" elapsed="0.426245"/>
+</kw>
+<arg>5x</arg>
+<arg>.5s</arg>
+<arg>Wait Until Element Is Visible</arg>
+<arg>${login_txt_username}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="PASS" start="2025-09-25T13:29:19.519001" elapsed="0.426725"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:17.017687" elapsed="2.928134"/>
+</kw>
+<test id="s1-t1" name="TASK_1: ADD FIRST 5 USERS" line="9">
+<kw name="Login User" owner="App">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:19.947004" level="INFO">Typing text 'demo' into text field '//input[@name="username"]'.</msg>
+<arg>${login_txt_username}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:19.946799" elapsed="0.124860"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:20.072047" level="INFO">Typing text 'demo' into text field '//input[@name="password"]'.</msg>
+<arg>${login_txt_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:20.071845" elapsed="0.034747"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:20.106978" level="INFO">Clicking button '//*[@id="root"]/div/div/form/div/button'.</msg>
+<arg>//*[@id="root"]/div/div/form/div/button</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:20.106807" elapsed="0.043103"/>
+</kw>
+<kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<arg>${loading_icon}</arg>
+<arg>timeout=15s</arg>
+<doc>Waits until the element ``locator`` is not visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:20.150111" elapsed="0.900284"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${nav_btn_customers}</arg>
+<arg>timeout=15s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:21.050605" elapsed="0.010030"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:19.946519" elapsed="1.114241"/>
+</kw>
+<kw name="Get First Five Users" owner="CustomLibrary">
+<msg time="2025-09-25T13:29:21.394038" level="INFO">Fetched and augmented 5 users (first 5).</msg>
+<msg time="2025-09-25T13:29:21.394645" level="INFO">/opt/homebrew/lib/python3.13/site-packages/urllib3/connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'jsonplaceholder.typicode.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-25T13:29:21.395104" level="INFO">${first5} = [{'id': 1, 'name': 'Leanne Graham', 'username': 'Bret', 'email': 'Sincere@april.biz', 'address': {'street': 'Kulas Light', 'suite': 'Apt. 556', 'city': 'Gwenborough', 'zipcode': '92998-3874', 'geo': {...</msg>
+<var>${first5}</var>
+<doc>Fetches users from API, augments them, and returns only the first 5.</doc>
+<status status="PASS" start="2025-09-25T13:29:21.061001" elapsed="0.334292"/>
+</kw>
+<kw name="Go To Customer Page" owner="CustomerPage">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Navigating to Customers page</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-25T13:29:21.397661" elapsed="0.000386"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:21.398719" level="INFO">Clicking element '(//p[text()="Customers"])[2]'.</msg>
+<arg>${nav_btn_customers}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:21.398298" elapsed="0.045839"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${table_row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:21.444322" elapsed="0.464775"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:21.396880" elapsed="0.512356"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Create Customer" owner="CustomerPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:21.910282" level="INFO">Clicking element '//a[@aria-label="Create"]'.</msg>
+<arg>${customers_btn_create}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:21.910104" elapsed="0.031379"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${customers_txt_firstname}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:21.941783" elapsed="0.226420"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:22.169100" level="INFO">${first_name} = Leanne</msg>
+<var>${first_name}</var>
+<arg>${customer["name"].split(" ")[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.168444" elapsed="0.000758"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:22.169834" level="INFO">${last_name} = Graham</msg>
+<var>${last_name}</var>
+<arg>${customer["name"].split(" ")[1]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.169327" elapsed="0.000599"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.170290" level="INFO">Typing text 'Leanne' into text field '//input[@name="first_name"]'.</msg>
+<arg>${customers_txt_firstname}</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.170072" elapsed="0.040079"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.210510" level="INFO">Typing text 'Graham' into text field '//input[@name="last_name"]'.</msg>
+<arg>${customers_txt_lastname}</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.210316" elapsed="0.039451"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.250556" level="INFO">Typing text 'Sincere@april.biz' into text field '//input[@name="email"]'.</msg>
+<arg>${customers_txt_email}</arg>
+<arg>${customer["email"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.249974" elapsed="0.043334"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:22.294032" level="INFO">${address} = Kulas Light Apt. 556</msg>
+<var>${address}</var>
+<arg>${customer["address"]["street"]} ${customer["address"]["suite"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.293469" elapsed="0.000635"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.294342" level="INFO">Typing text 'Kulas Light Apt. 556' into text field '//textarea[@name="address"]'.</msg>
+<arg>${customers_txt_address}</arg>
+<arg>${address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.294192" elapsed="0.044144"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.339057" level="INFO">Typing text 'Gwenborough' into text field '//input[@name="city"]'.</msg>
+<arg>${customers_txt_city}</arg>
+<arg>${customer["address"]["city"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.338519" elapsed="0.040430"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.379714" level="INFO">Typing text 'KAG' into text field '//input[@name="stateAbbr"]'.</msg>
+<arg>${customers_txt_stateAbbr}</arg>
+<arg>${customer["address"]["stateAbbr"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.379218" elapsed="0.035999"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.415885" level="INFO">Typing text '92998-3874' into text field '//input[@name="zipcode"]'.</msg>
+<arg>${customers_txt_zipcode}</arg>
+<arg>${customer["address"]["zipcode"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.415401" elapsed="0.039024"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:22.455041" level="INFO">${password} = i3Gft#WM</msg>
+<var>${password}</var>
+<arg>${customer["password"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.454584" elapsed="0.000518"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.455314" level="INFO">Typing text 'i3Gft#WM' into text field '//input[@name="password"]'.</msg>
+<arg>${customers_txt_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.455180" elapsed="0.062536"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.518125" level="INFO">Typing text 'i3Gft#WM' into text field '//input[@name="confirm_password"]'.</msg>
+<arg>${customers_txt_confirm_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.517897" elapsed="0.036811"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:22.555031" level="INFO">Clicking button '//button[@aria-label="Save"]'.</msg>
+<arg>${customers_btn_save}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.554865" elapsed="0.045944"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer created</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-25T13:29:22.601010" elapsed="0.425466"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:21.909863" elapsed="1.116754"/>
+</kw>
+<kw name="Verify Customer Row Data" owner="CustomerPage">
+<kw name="Go To Customer Page" owner="CustomerPage">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Navigating to Customers page</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.027253" elapsed="0.000176"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:23.027782" level="INFO">Clicking element '(//p[text()="Customers"])[2]'.</msg>
+<arg>${nav_btn_customers}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.027579" elapsed="0.032519"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${table_row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.060263" elapsed="0.239580"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:23.027087" elapsed="0.272917"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.300152" elapsed="0.431559"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.731986" elapsed="0.009385"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:23.755987" level="INFO">${fetched_name} = L
+Leanne Graham</msg>
+<var>${fetched_name}</var>
+<arg>(${table_row})[1]//td[2]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.741585" elapsed="0.014505"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;\\n&quot; in &quot;&quot;&quot;${fetched_name}&quot;&quot;&quot;">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-09-25T13:29:23.756685" level="INFO">${fetched_name} = Leanne Graham</msg>
+<var>${fetched_name}</var>
+<arg>"""${fetched_name}""".replace("\\n","")[1:]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.756492" elapsed="0.000255"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:23.756214" elapsed="0.000587"/>
+</branch>
+<status status="PASS" start="2025-09-25T13:29:23.756189" elapsed="0.000671"/>
+</if>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${customer["name"].split(" ")[0]} ${customer["name"].split(" ")[1]}</arg>
+<arg>${fetched_name}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.756918" elapsed="0.000641"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:23.026820" elapsed="0.730815"/>
+</kw>
+<var name="${user}">{'id': 1, 'name': 'Leanne Graham', 'username': 'Bret', 'email': 'Sincere@april.biz', 'address': {'street': 'Kulas Light', 'suite': 'Apt. 556', 'city': 'Gwenborough', 'zipcode': '92998-3874', 'geo': {'...</var>
+<status status="PASS" start="2025-09-25T13:29:21.909656" elapsed="1.848030"/>
+</iter>
+<iter>
+<kw name="Create Customer" owner="CustomerPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:23.758259" level="INFO">Clicking element '//a[@aria-label="Create"]'.</msg>
+<arg>${customers_btn_create}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.758131" elapsed="0.027708"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${customers_txt_firstname}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:23.786037" elapsed="0.221112"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:24.008229" level="INFO">${first_name} = Ervin</msg>
+<var>${first_name}</var>
+<arg>${customer["name"].split(" ")[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.007470" elapsed="0.000889"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:24.009048" level="INFO">${last_name} = Howell</msg>
+<var>${last_name}</var>
+<arg>${customer["name"].split(" ")[1]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.008514" elapsed="0.000626"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.009571" level="INFO">Typing text 'Ervin' into text field '//input[@name="first_name"]'.</msg>
+<arg>${customers_txt_firstname}</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.009291" elapsed="0.043698"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.053358" level="INFO">Typing text 'Howell' into text field '//input[@name="last_name"]'.</msg>
+<arg>${customers_txt_lastname}</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.053161" elapsed="0.032936"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.086683" level="INFO">Typing text 'Shanna@melissa.tv' into text field '//input[@name="email"]'.</msg>
+<arg>${customers_txt_email}</arg>
+<arg>${customer["email"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.086249" elapsed="0.036436"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:24.123360" level="INFO">${address} = Victor Plains Suite 879</msg>
+<var>${address}</var>
+<arg>${customer["address"]["street"]} ${customer["address"]["suite"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.122841" elapsed="0.000581"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.123630" level="INFO">Typing text 'Victor Plains Suite 879' into text field '//textarea[@name="address"]'.</msg>
+<arg>${customers_txt_address}</arg>
+<arg>${address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.123498" elapsed="0.040978"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.165237" level="INFO">Typing text 'Wisokyburgh' into text field '//input[@name="city"]'.</msg>
+<arg>${customers_txt_city}</arg>
+<arg>${customer["address"]["city"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.164662" elapsed="0.038417"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.203742" level="INFO">Typing text 'VSW' into text field '//input[@name="stateAbbr"]'.</msg>
+<arg>${customers_txt_stateAbbr}</arg>
+<arg>${customer["address"]["stateAbbr"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.203287" elapsed="0.033454"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.237287" level="INFO">Typing text '90566-7771' into text field '//input[@name="zipcode"]'.</msg>
+<arg>${customers_txt_zipcode}</arg>
+<arg>${customer["address"]["zipcode"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.236902" elapsed="0.057080"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:24.294583" level="INFO">${password} = 4n@8!c!S</msg>
+<var>${password}</var>
+<arg>${customer["password"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.294157" elapsed="0.000489"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.294859" level="INFO">Typing text '4n@8!c!S' into text field '//input[@name="password"]'.</msg>
+<arg>${customers_txt_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.294724" elapsed="0.039877"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.335032" level="INFO">Typing text '4n@8!c!S' into text field '//input[@name="confirm_password"]'.</msg>
+<arg>${customers_txt_confirm_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.334795" elapsed="0.033923"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.369037" level="INFO">Clicking button '//button[@aria-label="Save"]'.</msg>
+<arg>${customers_btn_save}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.368881" elapsed="0.040035"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer created</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.409086" elapsed="0.424052"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:23.757949" elapsed="1.075351"/>
+</kw>
+<kw name="Verify Customer Row Data" owner="CustomerPage">
+<kw name="Go To Customer Page" owner="CustomerPage">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Navigating to Customers page</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.833983" elapsed="0.000187"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:24.834531" level="INFO">Clicking element '(//p[text()="Customers"])[2]'.</msg>
+<arg>${nav_btn_customers}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.834326" elapsed="0.034023"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${table_row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.868525" elapsed="0.060622"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:24.833800" elapsed="0.095534"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:24.929473" elapsed="1.086021"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.015867" elapsed="0.012173"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.038866" level="INFO">${fetched_name} = E
+Ervin Howell</msg>
+<var>${fetched_name}</var>
+<arg>(${table_row})[1]//td[2]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.028295" elapsed="0.010708"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;\\n&quot; in &quot;&quot;&quot;${fetched_name}&quot;&quot;&quot;">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-09-25T13:29:26.039610" level="INFO">${fetched_name} = Ervin Howell</msg>
+<var>${fetched_name}</var>
+<arg>"""${fetched_name}""".replace("\\n","")[1:]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.039381" elapsed="0.000312"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:26.039139" elapsed="0.000624"/>
+</branch>
+<status status="PASS" start="2025-09-25T13:29:26.039112" elapsed="0.000719"/>
+</if>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${customer["name"].split(" ")[0]} ${customer["name"].split(" ")[1]}</arg>
+<arg>${fetched_name}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.039901" elapsed="0.000814"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:24.833516" elapsed="1.207296"/>
+</kw>
+<var name="${user}">{'id': 2, 'name': 'Ervin Howell', 'username': 'Antonette', 'email': 'Shanna@melissa.tv', 'address': {'street': 'Victor Plains', 'suite': 'Suite 879', 'city': 'Wisokyburgh', 'zipcode': '90566-7771', 'g...</var>
+<status status="PASS" start="2025-09-25T13:29:23.757801" elapsed="2.283076"/>
+</iter>
+<iter>
+<kw name="Create Customer" owner="CustomerPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.041612" level="INFO">Clicking element '//a[@aria-label="Create"]'.</msg>
+<arg>${customers_btn_create}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.041446" elapsed="0.033252"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${customers_txt_firstname}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.074876" elapsed="0.024467"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:26.099870" level="INFO">${first_name} = Clementine</msg>
+<var>${first_name}</var>
+<arg>${customer["name"].split(" ")[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.099492" elapsed="0.000453"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:26.100312" level="INFO">${last_name} = Bauch</msg>
+<var>${last_name}</var>
+<arg>${customer["name"].split(" ")[1]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.100029" elapsed="0.000328"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.100569" level="INFO">Typing text 'Clementine' into text field '//input[@name="first_name"]'.</msg>
+<arg>${customers_txt_firstname}</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.100430" elapsed="0.035539"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.136413" level="INFO">Typing text 'Bauch' into text field '//input[@name="last_name"]'.</msg>
+<arg>${customers_txt_lastname}</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.136176" elapsed="0.032594"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.169389" level="INFO">Typing text 'Nathan@yesenia.net' into text field '//input[@name="email"]'.</msg>
+<arg>${customers_txt_email}</arg>
+<arg>${customer["email"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.168944" elapsed="0.034016"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:26.203912" level="INFO">${address} = Douglas Extension Suite 847</msg>
+<var>${address}</var>
+<arg>${customer["address"]["street"]} ${customer["address"]["suite"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.203193" elapsed="0.000799"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.204251" level="INFO">Typing text 'Douglas Extension Suite 847' into text field '//textarea[@name="address"]'.</msg>
+<arg>${customers_txt_address}</arg>
+<arg>${address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.204092" elapsed="0.039668"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.244576" level="INFO">Typing text 'McKenziehaven' into text field '//input[@name="city"]'.</msg>
+<arg>${customers_txt_city}</arg>
+<arg>${customer["address"]["city"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.243963" elapsed="0.036297"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.281073" level="INFO">Typing text 'DSM' into text field '//input[@name="stateAbbr"]'.</msg>
+<arg>${customers_txt_stateAbbr}</arg>
+<arg>${customer["address"]["stateAbbr"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.280454" elapsed="0.028926"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.310016" level="INFO">Typing text '59590-4157' into text field '//input[@name="zipcode"]'.</msg>
+<arg>${customers_txt_zipcode}</arg>
+<arg>${customer["address"]["zipcode"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.309543" elapsed="0.031955"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:26.342065" level="INFO">${password} = g!n6Qhhm</msg>
+<var>${password}</var>
+<arg>${customer["password"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.341665" elapsed="0.000462"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.342330" level="INFO">Typing text 'g!n6Qhhm' into text field '//input[@name="password"]'.</msg>
+<arg>${customers_txt_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.342201" elapsed="0.033078"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.375728" level="INFO">Typing text 'g!n6Qhhm' into text field '//input[@name="confirm_password"]'.</msg>
+<arg>${customers_txt_confirm_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.375504" elapsed="0.053915"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.429796" level="INFO">Clicking button '//button[@aria-label="Save"]'.</msg>
+<arg>${customers_btn_save}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.429588" elapsed="0.031239"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer created</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.461008" elapsed="0.421922"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:26.041210" elapsed="0.841883"/>
+</kw>
+<kw name="Verify Customer Row Data" owner="CustomerPage">
+<kw name="Go To Customer Page" owner="CustomerPage">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Navigating to Customers page</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.883780" elapsed="0.000184"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:26.884254" level="INFO">Clicking element '(//p[text()="Customers"])[2]'.</msg>
+<arg>${nav_btn_customers}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.884087" elapsed="0.034327"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${table_row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.918596" elapsed="0.045038"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:26.883592" elapsed="0.080169"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:26.963854" elapsed="1.063059"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.027268" elapsed="0.010868"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.048519" level="INFO">${fetched_name} = C
+Clementine Bauch</msg>
+<var>${fetched_name}</var>
+<arg>(${table_row})[1]//td[2]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.038358" elapsed="0.010308"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;\\n&quot; in &quot;&quot;&quot;${fetched_name}&quot;&quot;&quot;">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-09-25T13:29:28.049311" level="INFO">${fetched_name} = Clementine Bauch</msg>
+<var>${fetched_name}</var>
+<arg>"""${fetched_name}""".replace("\\n","")[1:]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.049081" elapsed="0.000303"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:28.048821" elapsed="0.000626"/>
+</branch>
+<status status="PASS" start="2025-09-25T13:29:28.048799" elapsed="0.000762"/>
+</if>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${customer["name"].split(" ")[0]} ${customer["name"].split(" ")[1]}</arg>
+<arg>${fetched_name}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.049644" elapsed="0.000778"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:26.883308" elapsed="1.167207"/>
+</kw>
+<var name="${user}">{'id': 3, 'name': 'Clementine Bauch', 'username': 'Samantha', 'email': 'Nathan@yesenia.net', 'address': {'street': 'Douglas Extension', 'suite': 'Suite 847', 'city': 'McKenziehaven', 'zipcode': '59590...</var>
+<status status="PASS" start="2025-09-25T13:29:26.041016" elapsed="2.009561"/>
+</iter>
+<iter>
+<kw name="Create Customer" owner="CustomerPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.051236" level="INFO">Clicking element '//a[@aria-label="Create"]'.</msg>
+<arg>${customers_btn_create}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.051085" elapsed="0.033627"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${customers_txt_firstname}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.084892" elapsed="0.022551"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:28.107960" level="INFO">${first_name} = Patricia</msg>
+<var>${first_name}</var>
+<arg>${customer["name"].split(" ")[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.107599" elapsed="0.000424"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:28.108363" level="INFO">${last_name} = Lebsack</msg>
+<var>${last_name}</var>
+<arg>${customer["name"].split(" ")[1]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.108097" elapsed="0.000310"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.108610" level="INFO">Typing text 'Patricia' into text field '//input[@name="first_name"]'.</msg>
+<arg>${customers_txt_firstname}</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.108479" elapsed="0.033999"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.142799" level="INFO">Typing text 'Lebsack' into text field '//input[@name="last_name"]'.</msg>
+<arg>${customers_txt_lastname}</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.142630" elapsed="0.033328"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.176535" level="INFO">Typing text 'Julianne.OConner@kory.org' into text field '//input[@name="email"]'.</msg>
+<arg>${customers_txt_email}</arg>
+<arg>${customer["email"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.176118" elapsed="0.041848"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:28.218802" level="INFO">${address} = Hoeger Mall Apt. 692</msg>
+<var>${address}</var>
+<arg>${customer["address"]["street"]} ${customer["address"]["suite"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.218147" elapsed="0.000730"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.219093" level="INFO">Typing text 'Hoeger Mall Apt. 692' into text field '//textarea[@name="address"]'.</msg>
+<arg>${customers_txt_address}</arg>
+<arg>${address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.218960" elapsed="0.036849"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.256353" level="INFO">Typing text 'South Elvis' into text field '//input[@name="city"]'.</msg>
+<arg>${customers_txt_city}</arg>
+<arg>${customer["address"]["city"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.255962" elapsed="0.038980"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.295952" level="INFO">Typing text 'HAS' into text field '//input[@name="stateAbbr"]'.</msg>
+<arg>${customers_txt_stateAbbr}</arg>
+<arg>${customer["address"]["stateAbbr"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.295172" elapsed="0.033163"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.329001" level="INFO">Typing text '53919-4257' into text field '//input[@name="zipcode"]'.</msg>
+<arg>${customers_txt_zipcode}</arg>
+<arg>${customer["address"]["zipcode"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.328522" elapsed="0.050642"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:28.380008" level="INFO">${password} = BZ$p3$rr</msg>
+<var>${password}</var>
+<arg>${customer["password"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.379373" elapsed="0.000723"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.380502" level="INFO">Typing text 'BZ$p3$rr' into text field '//input[@name="password"]'.</msg>
+<arg>${customers_txt_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.380196" elapsed="0.043014"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.423573" level="INFO">Typing text 'BZ$p3$rr' into text field '//input[@name="confirm_password"]'.</msg>
+<arg>${customers_txt_confirm_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.423388" elapsed="0.034938"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.458640" level="INFO">Clicking button '//button[@aria-label="Save"]'.</msg>
+<arg>${customers_btn_save}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.458481" elapsed="0.034782"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer created</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.493425" elapsed="0.424861"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:28.050870" elapsed="0.867570"/>
+</kw>
+<kw name="Verify Customer Row Data" owner="CustomerPage">
+<kw name="Go To Customer Page" owner="CustomerPage">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Navigating to Customers page</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.919069" elapsed="0.000174"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:28.919570" level="INFO">Clicking element '(//p[text()="Customers"])[2]'.</msg>
+<arg>${nav_btn_customers}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.919381" elapsed="0.027977"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${table_row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.947593" elapsed="0.049238"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:28.918901" elapsed="0.078049"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:28.997043" elapsed="0.851113"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.848347" elapsed="0.006444"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:29.862270" level="INFO">${fetched_name} = P
+Patricia Lebsack</msg>
+<var>${fetched_name}</var>
+<arg>(${table_row})[1]//td[2]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.854933" elapsed="0.007436"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;\\n&quot; in &quot;&quot;&quot;${fetched_name}&quot;&quot;&quot;">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-09-25T13:29:29.862827" level="INFO">${fetched_name} = Patricia Lebsack</msg>
+<var>${fetched_name}</var>
+<arg>"""${fetched_name}""".replace("\\n","")[1:]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.862647" elapsed="0.000239"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:29.862464" elapsed="0.000471"/>
+</branch>
+<status status="PASS" start="2025-09-25T13:29:29.862446" elapsed="0.000536"/>
+</if>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${customer["name"].split(" ")[0]} ${customer["name"].split(" ")[1]}</arg>
+<arg>${fetched_name}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.863035" elapsed="0.000581"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:28.918637" elapsed="0.945049"/>
+</kw>
+<var name="${user}">{'id': 4, 'name': 'Patricia Lebsack', 'username': 'Karianne', 'email': 'Julianne.OConner@kory.org', 'address': {'street': 'Hoeger Mall', 'suite': 'Apt. 692', 'city': 'South Elvis', 'zipcode': '53919-4...</var>
+<status status="PASS" start="2025-09-25T13:29:28.050699" elapsed="1.813034"/>
+</iter>
+<iter>
+<kw name="Create Customer" owner="CustomerPage">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:29.864253" level="INFO">Clicking element '//a[@aria-label="Create"]'.</msg>
+<arg>${customers_btn_create}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.864133" elapsed="0.030036"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${customers_txt_firstname}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.894342" elapsed="0.022993"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:29.917865" level="INFO">${first_name} = Chelsey</msg>
+<var>${first_name}</var>
+<arg>${customer["name"].split(" ")[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.917507" elapsed="0.000423"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:29.918272" level="INFO">${last_name} = Dietrich</msg>
+<var>${last_name}</var>
+<arg>${customer["name"].split(" ")[1]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.918003" elapsed="0.000313"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:29.918513" level="INFO">Typing text 'Chelsey' into text field '//input[@name="first_name"]'.</msg>
+<arg>${customers_txt_firstname}</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.918386" elapsed="0.034276"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:29.953023" level="INFO">Typing text 'Dietrich' into text field '//input[@name="last_name"]'.</msg>
+<arg>${customers_txt_lastname}</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.952825" elapsed="0.035149"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:29.988755" level="INFO">Typing text 'Lucio_Hettinger@annie.ca' into text field '//input[@name="email"]'.</msg>
+<arg>${customers_txt_email}</arg>
+<arg>${customer["email"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:29.988146" elapsed="0.041246"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:30.030459" level="INFO">${address} = Skiles Walks Suite 351</msg>
+<var>${address}</var>
+<arg>${customer["address"]["street"]} ${customer["address"]["suite"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.029676" elapsed="0.000876"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:30.030830" level="INFO">Typing text 'Skiles Walks Suite 351' into text field '//textarea[@name="address"]'.</msg>
+<arg>${customers_txt_address}</arg>
+<arg>${address}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.030663" elapsed="0.064193"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:30.095519" level="INFO">Typing text 'Roscoeview' into text field '//input[@name="city"]'.</msg>
+<arg>${customers_txt_city}</arg>
+<arg>${customer["address"]["city"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.095033" elapsed="0.039315"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:30.134993" level="INFO">Typing text 'SSR' into text field '//input[@name="stateAbbr"]'.</msg>
+<arg>${customers_txt_stateAbbr}</arg>
+<arg>${customer["address"]["stateAbbr"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.134536" elapsed="0.033174"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:30.168371" level="INFO">Typing text '33263' into text field '//input[@name="zipcode"]'.</msg>
+<arg>${customers_txt_zipcode}</arg>
+<arg>${customer["address"]["zipcode"]}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.167919" elapsed="0.033381"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-09-25T13:29:30.201962" level="INFO">${password} = 4RixC2%t</msg>
+<var>${password}</var>
+<arg>${customer["password"]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.201502" elapsed="0.000542"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:30.202304" level="INFO">Typing text '4RixC2%t' into text field '//input[@name="password"]'.</msg>
+<arg>${customers_txt_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.202141" elapsed="0.036325"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:30.238802" level="INFO">Typing text '4RixC2%t' into text field '//input[@name="confirm_password"]'.</msg>
+<arg>${customers_txt_confirm_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.238624" elapsed="0.033820"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:30.272759" level="INFO">Clicking button '//button[@aria-label="Save"]'.</msg>
+<arg>${customers_btn_save}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.272597" elapsed="0.037582"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>Customer created</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.310342" elapsed="0.423763"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:29.863964" elapsed="0.870293"/>
+</kw>
+<kw name="Verify Customer Row Data" owner="CustomerPage">
+<kw name="Go To Customer Page" owner="CustomerPage">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Navigating to Customers page</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.734912" elapsed="0.000191"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:30.735469" level="INFO">Clicking element '(//p[text()="Customers"])[2]'.</msg>
+<arg>${nav_btn_customers}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.735261" elapsed="0.032755"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${table_row}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.768186" elapsed="0.044918"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:30.734735" elapsed="0.078500"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:30.813332" elapsed="0.650465"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>(${table_row})[1]//td//div[contains(@class,"MuiAvatar-colorDefault") and text()]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-25T13:29:31.464040" elapsed="0.008560"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2025-09-25T13:29:31.481576" level="INFO">${fetched_name} = C
+Chelsey Dietrich</msg>
+<var>${fetched_name}</var>
+<arg>(${table_row})[1]//td[2]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-25T13:29:31.472784" elapsed="0.008894"/>
+</kw>
+<if>
+<branch type="IF" condition="&quot;\\n&quot; in &quot;&quot;&quot;${fetched_name}&quot;&quot;&quot;">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2025-09-25T13:29:31.482169" level="INFO">${fetched_name} = Chelsey Dietrich</msg>
+<var>${fetched_name}</var>
+<arg>"""${fetched_name}""".replace("\\n","")[1:]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2025-09-25T13:29:31.481977" elapsed="0.000256"/>
+</kw>
+<status status="PASS" start="2025-09-25T13:29:31.481781" elapsed="0.000509"/>
+</branch>
+<status status="PASS" start="2025-09-25T13:29:31.481763" elapsed="0.000579"/>
+</if>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${customer["name"].split(" ")[0]} ${customer["name"].split(" ")[1]}</arg>
+<arg>${fetched_name}</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2025-09-25T13:29:31.482402" elapsed="0.000665"/>
+</kw>
+<arg>${user}</arg>
+<status status="PASS" start="2025-09-25T13:29:30.734460" elapsed="0.748683"/>
+</kw>
+<var name="${user}">{'id': 5, 'name': 'Chelsey Dietrich', 'username': 'Kamren', 'email': 'Lucio_Hettinger@annie.ca', 'address': {'street': 'Skiles Walks', 'suite': 'Suite 351', 'city': 'Roscoeview', 'zipcode': '33263', '...</var>
+<status status="PASS" start="2025-09-25T13:29:29.863830" elapsed="1.619366"/>
+</iter>
+<var>${user}</var>
+<value>@{first5}</value>
+<status status="PASS" start="2025-09-25T13:29:21.909415" elapsed="9.573843"/>
+</for>
+<doc>Fetches user data and adds the first 5 users as new customers.</doc>
+<status status="PASS" start="2025-09-25T13:29:19.945920" elapsed="11.537749"/>
 </test>
-<status status="PASS" start="2025-09-23T09:57:04.503439" elapsed="0.060580"/>
+<status status="PASS" start="2025-09-25T13:29:16.939202" elapsed="14.545471"/>
 </suite>
 <statistics>
 <total>
@@ -33,19 +1080,5 @@
 </suite>
 </statistics>
 <errors>
-<msg time="2025-09-23T09:57:04.540915" level="ERROR">Error in file '/home/citco/Documents/training/Tests/test.robot' on line 2: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
-Traceback (most recent call last):
-  None
-PYTHONPATH:
-  /home/citco/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_debug_adapter
-  /home/citco/Documents/training
-  /home/citco/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src
-  /home/citco/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored
-  /usr/lib/python312.zip
-  /usr/lib/python3.12
-  /usr/lib/python3.12/lib-dynload
-  /home/citco/.local/lib/python3.12/site-packages
-  /usr/local/lib/python3.12/dist-packages
-  /usr/lib/python3/dist-packages</msg>
 </errors>
 </robot>

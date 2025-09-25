@@ -1,16 +1,9 @@
 *** Settings ***
 Library    SeleniumLibrary
-Library    RequestsLibrary
+Library    String
+Library     Collections
 Library    ../Library/CustomLibrary.py
 Variables    ../Variables/variables.py
-
-*** Variables ***
-${URL}
-${API_URL}
-${USERNAME}
-${LIST_1}
-${DICT_1}
-${PASSWORD}
 
 *** Keywords ***
 Launch Browser
@@ -42,18 +35,5 @@ Refresh Current Page
     Wait Until Element Is Not Visible    ${loading_icon}
     Log To Console    ${URL}
     Log To Console    ${USERNAME}
-    Log To Console    ${LIST_1}
-    Log To Console    ${DICT_1}
 
-Try for loops
-    FOR    ${i}    IN    @{LIST_1}
-        Log To Console    ${i}
-    END
 
-    FOR    ${i}    IN RANGE    0    2
-        Log To Console    ${LIST_1[${i}]}
-    END
-
-    FOR    ${i}    IN    @{DICT_1.keys()}
-        Log To Console    ${DICT_1["${i}"]}
-    END

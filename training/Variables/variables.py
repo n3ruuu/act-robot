@@ -1,3 +1,12 @@
+URL = "https://marmelab.com/react-admin-demo/"
+USERNAME = "demo"
+PASSWORD = "demo"
+
+ALL_USERS = []
+FIRST_5_USERS = []
+LAST_5_USERS = []
+TABLE_DATA = []
+
 login_txt_username = '//input[@name="username"]'
 login_txt_password = '//input[@name="password"]'
 login_btn_submit = '//button[@type="submit"]'
