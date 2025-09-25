@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.12.3 on linux)" generated="2025-09-23T09:57:04.495099" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="/home/citco/Documents/training/Tests/test.robot">
+<test id="s1-t1" name="TEST-000001" line="10">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Hello World</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-23T09:57:04.549431" elapsed="0.002647"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>/home/citco/Documents/training/Tests</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-23T09:57:04.553785" elapsed="0.003046"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>/home/citco/Documents/training/Tests</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-09-23T09:57:04.558783" elapsed="0.001042"/>
+</kw>
+<doc>This is a sample test case.</doc>
+<status status="PASS" start="2025-09-23T09:57:04.545886" elapsed="0.015611"/>
+</test>
+<status status="PASS" start="2025-09-23T09:57:04.503439" elapsed="0.060580"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test" id="s1" pass="1" fail="0" skip="0">Test</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-09-23T09:57:04.540915" level="ERROR">Error in file '/home/citco/Documents/training/Tests/test.robot' on line 2: Importing library 'SeleniumLibrary' failed: ModuleNotFoundError: No module named 'SeleniumLibrary'
+Traceback (most recent call last):
+  None
+PYTHONPATH:
+  /home/citco/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_debug_adapter
+  /home/citco/Documents/training
+  /home/citco/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src
+  /home/citco/.vscode/extensions/robocorp.robotframework-lsp-1.13.0/src/robotframework_ls/vendored
+  /usr/lib/python312.zip
+  /usr/lib/python3.12
+  /usr/lib/python3.12/lib-dynload
+  /home/citco/.local/lib/python3.12/site-packages
+  /usr/local/lib/python3.12/dist-packages
+  /usr/lib/python3/dist-packages</msg>
+</errors>
+</robot>

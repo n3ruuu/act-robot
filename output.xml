@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.12.3 on linux)" generated="2025-09-24T15:38:44.805365" rpa="false" schemaversion="5">
+<suite id="s1" name="Test" source="/home/citco/robotenv/training/Tests/test.robot">
+<kw name="Open Browser To App" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-24T15:38:45.074017" level="INFO">Opening browser 'Chrome' to base url 'http://your-app-url.com'.</msg>
+<arg>${APP_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-24T15:38:45.073589" elapsed="4.066513"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-24T15:38:49.141020" elapsed="0.029483"/>
+</kw>
+<status status="PASS" start="2025-09-24T15:38:45.072597" elapsed="4.098298"/>
+</kw>
+<test id="s1-t1" name="TASK 1: Add First 5 Users" line="15">
+<kw name="Get Users From API">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-09-24T15:38:49.174573" level="INFO">Creating Session using : alias=jsonplaceholder, url=https://jsonplaceholder.typicode.com/users, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>jsonplaceholder</arg>
+<arg>${api_url}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-09-24T15:38:49.173621" elapsed="0.001678"/>
+</kw>
+<kw name="GET" owner="RequestsLibrary">
+<msg time="2025-09-24T15:38:49.178762" level="FAIL">MissingSchema: Invalid URL 'jsonplaceholder': No scheme supplied. Perhaps you meant https://jsonplaceholder?</msg>
+<var>${response}</var>
+<arg>jsonplaceholder</arg>
+<doc>Sends a GET request.</doc>
+<status status="FAIL" start="2025-09-24T15:38:49.175729" elapsed="0.007982">MissingSchema: Invalid URL 'jsonplaceholder': No scheme supplied. Perhaps you meant https://jsonplaceholder?</status>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="NOT RUN" start="2025-09-24T15:38:49.184215" elapsed="0.000355"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<var>${data}</var>
+<arg>${response.json()}[:${count}]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2025-09-24T15:38:49.184933" elapsed="0.000237"/>
+</kw>
+<return>
+<value>${data}</value>
+<status status="NOT RUN" start="2025-09-24T15:38:49.186056" elapsed="0.000226"/>
+</return>
+<var>${users}</var>
+<arg>${API_URL}</arg>
+<arg>5</arg>
+<status status="FAIL" start="2025-09-24T15:38:49.172456" elapsed="0.014140">MissingSchema: Invalid URL 'jsonplaceholder': No scheme supplied. Perhaps you meant https://jsonplaceholder?</status>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Add Customer">
+<arg>${user}</arg>
+<status status="NOT RUN" start="2025-09-24T15:38:49.189834" elapsed="0.000246"/>
+</kw>
+<kw name="Verify Customer Added">
+<arg>${user}</arg>
+<status status="NOT RUN" start="2025-09-24T15:38:49.190554" elapsed="0.000317"/>
+</kw>
+<var name="${user}"/>
+<status status="NOT RUN" start="2025-09-24T15:38:49.189314" elapsed="0.001807"/>
+</iter>
+<var>${user}</var>
+<value>@{users}</value>
+<status status="NOT RUN" start="2025-09-24T15:38:49.188192" elapsed="0.003147"/>
+</for>
+<kw name="Verify Customers In Table">
+<arg>${users}</arg>
+<status status="NOT RUN" start="2025-09-24T15:38:49.194285" elapsed="0.000247"/>
+</kw>
+<status status="FAIL" start="2025-09-24T15:38:49.171078" elapsed="0.024759">MissingSchema: Invalid URL 'jsonplaceholder': No scheme supplied. Perhaps you meant https://jsonplaceholder?</status>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-24T15:38:49.197587" elapsed="0.098968"/>
+</kw>
+<status status="FAIL" start="2025-09-24T15:38:44.809811" elapsed="4.487050"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Test" id="s1" pass="0" fail="1" skip="0">Test</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-09-24T15:38:44.791144" level="WARN">Error in file '/home/citco/robotenv/training/Tests/test.robot' on line 35: The '[Return]' setting is deprecated. Use the 'RETURN' statement instead.</msg>
+</errors>
+</robot>
